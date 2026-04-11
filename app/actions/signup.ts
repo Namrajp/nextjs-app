@@ -1,5 +1,10 @@
 "use server";
 
+import { APIError } from 'better-auth/api'
+import { redirect } from 'next/navigation'
+
+import { auth } from "@/lib/auth";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function signupAction(prevState: any, formData: FormData) {
   const email = formData.get("email") as string;
@@ -28,5 +33,25 @@ export async function signupAction(prevState: any, formData: FormData) {
 
   //we'll add our auth logic here
 
-  return { message: "Ok" };
+
+ try {
+    await auth.api.signUpEmail({
+      body: {
+        name: '',
+        email,
+        password,
+      },
+    })
+
+    console.log('User created successfully')
+  } catch (error) {
+    if (error instanceof APIError) {
+      console.log(error.message, error.status)
+      return { message: error.message }
+    }
+  }
+
+  redirect('/')
+    // return { message: "Ok" };
+
 }
