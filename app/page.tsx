@@ -3,21 +3,23 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 
 import Spreadsheet from '@/app/spreadsheet'
+import { getSpreadsheetData } from '@/lib/data'
 
 export default async function Home() {
   const session = await auth.api.getSession({ headers: await headers() })
 
   if (session) {
+    const spreadsheetData = (await getSpreadsheetData(
+      session.user.id
+    )) as string[][]
+
     return (
-
-    <div>
-          <Spreadsheet />
-
-    </div>
+      <div>
+        <Spreadsheet initialData={spreadsheetData} />
+      </div>
     )
   }
 
-  // return <div></div>
   return (
     <div>
       <h1 className='text-center text-3xl font-bold my-16'>Spreadsheet</h1>

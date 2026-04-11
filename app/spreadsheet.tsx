@@ -1,24 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Cell from '@/app/cell'
 
-export default function Spreadsheet() {
-  const [data, setData] = useState([
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-    ['', '', '', ''],
-  ])
+type Props = {
+  initialData: string[][]
+}
+export default function Spreadsheet({ initialData }: Props) {
 
-  useEffect(() => {
-    const data = window.localStorage.getItem('spreadsheet')
-    if (data) setData(JSON.parse(data))
-  }, [])
+  const [data, setData] = useState(initialData)
+
 
   function updateValue(x: number, y: number, value: string) {
     const _data = structuredClone(data)
