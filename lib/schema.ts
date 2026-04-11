@@ -1,5 +1,14 @@
+import { jsonb } from 'drizzle-orm/pg-core'
 import { relations } from "drizzle-orm";
 import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
+
+
+export const spreadsheet = pgTable('spreadsheet', {
+  userId: text('user_id').primaryKey(),
+  data: jsonb('data').notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+})
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
